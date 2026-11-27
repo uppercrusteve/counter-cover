@@ -1,0 +1,17 @@
+{
+  "note": "图表/架构类 skill 的已知缺陷语料。must 全中且 any 中一，才算被当成反例写过。",
+  "defects": [
+    {"id": "D01", "category": "axis", "must": ["纵轴"], "any": ["断轴", "截断", "不从零"]},
+    {"id": "D02", "category": "axis", "must": ["双轴"], "any": ["量纲", "单位", "共用刻度"]},
+    {"id": "D03", "category": "shape", "must": ["饼图"], "any": ["扇区", "块数", "7", "七"]},
+    {"id": "D04", "category": "shape", "must": ["3D"], "any": ["遮挡", "挡住", "透视"]},
+    {"id": "D05", "category": "color", "must": ["色阶"], "any": ["彩虹", "顺序", "jet"]},
+    {"id": "D06", "category": "label", "must": ["标签"], "any": ["重叠", "压线", "碰撞"]},
+    {"id": "D07", "category": "legend", "must": ["图例"], "any": ["顺序", "对不上", "不一致"]},
+    {"id": "D08", "category": "label", "must": ["单位"], "any": ["没写", "缺", "量纲"]},
+    {"id": "D09", "category": "axis", "must": ["时间轴"], "any": ["等距", "间隔", "对数"]},
+    {"id": "D10", "category": "encoding", "must": ["面积"], "any": ["半径", "直径", "一维", "平方"]},
+    {"id": "D11", "category": "caption", "must": ["图注"], "any": ["标题", "重复", "复述"]},
+    {"id": "D12", "category": "tool", "must": ["Mermaid"], "any": ["糊", "挤", "自动布局", "一张"]}
+  ]
+}
