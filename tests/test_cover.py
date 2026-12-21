@@ -62,8 +62,9 @@ class TestScore(unittest.TestCase):
     def test_ratio_is_counter_over_body(self):
         doc = "## 做法\n" + "甲" * 100 + "\n## 反例\n" + "乙" * 50 + "\n"
         r = cover.score(doc, self.defects)
-        expect = (cover.nonspace(cover.counter_text(doc))
-                  / cover.nonspace(cover.strip_frontmatter(doc)))
+        expect = cover.nonspace(cover.counter_text(doc)) / cover.nonspace(
+            cover.strip_frontmatter(doc)
+        )
         self.assertAlmostEqual(r["ratio"], round(expect, 3), places=3)
         self.assertLess(r["ratio"], 0.4)
 
@@ -122,13 +123,13 @@ class TestCli(unittest.TestCase):
         self.assertEqual(payload["reasons"], ["ratio", "coverage"])
 
     def test_thresholds_can_relax(self):
-        rc, _, _ = self.score_file(os.path.join(FIX, "thin.md"),
-                                   "--min-ratio", "0.0")
+        rc, _, _ = self.score_file(os.path.join(FIX, "thin.md"), "--min-ratio", "0.0")
         self.assertEqual(rc, 0)
 
     def test_thresholds_can_tighten(self):
-        rc, _, _ = self.score_file(os.path.join(FIX, "good.md"),
-                                   "--min-coverage", "1.01")
+        rc, _, _ = self.score_file(
+            os.path.join(FIX, "good.md"), "--min-coverage", "1.01"
+        )
         self.assertEqual(rc, 1)
 
     def test_missing_doc_exits_2(self):

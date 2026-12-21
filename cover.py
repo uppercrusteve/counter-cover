@@ -10,6 +10,7 @@
 
 退出码: 0 通过 / 1 不达标 / 2 用法错误
 """
+
 import argparse
 import json
 import os
@@ -25,7 +26,9 @@ except Exception:
 DEFAULT_MIN_RATIO = 0.30
 DEFAULT_MIN_COVERAGE = 0.70
 HEADING = re.compile(r"^(#{2,4})\s+(.*)$")
-COUNTER_HEAD = re.compile(r"(反例|别这么做|常见错误|反面|counter[- ]?example|anti[- ]?pattern)", re.I)
+COUNTER_HEAD = re.compile(
+    r"(反例|别这么做|常见错误|反面|counter[- ]?example|anti[- ]?pattern)", re.I
+)
 COUNTER_BULLET = re.compile(r"^\s*[-*+]\s*(✗|✕|❌|×|反例)")
 FM = "---"
 
@@ -35,7 +38,7 @@ def strip_frontmatter(text):
     if lines and lines[0].strip() == FM:
         for i in range(1, len(lines)):
             if lines[i].strip() == FM:
-                return "\n".join(lines[i + 1:])
+                return "\n".join(lines[i + 1 :])
     return text
 
 
@@ -85,7 +88,9 @@ def score(doc_text, defects):
 
     covered, missed = [], []
     for d in defects:
-        hit = all(t.lower() in low for t in d["must"]) and any(t.lower() in low for t in d["any"])
+        hit = all(t.lower() in low for t in d["must"]) and any(
+            t.lower() in low for t in d["any"]
+        )
         (covered if hit else missed).append(d["id"])
 
     total_chars = nonspace(body)
@@ -127,16 +132,26 @@ def cmd_score(args):
         text = fh.read()
     result = score(text, defects)
     verdict, reasons = judge(result, args.min_ratio, args.min_coverage)
-    payload = {"doc": args.doc, "verdict": verdict, "reasons": reasons,
-               "min_ratio": args.min_ratio, "min_coverage": args.min_coverage, **result}
+    payload = {
+        "doc": args.doc,
+        "verdict": verdict,
+        "reasons": reasons,
+        "min_ratio": args.min_ratio,
+        "min_coverage": args.min_coverage,
+        **result,
+    }
 
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
-        print(f"{verdict}  score={payload['score']}  coverage={payload['coverage']}"
-              f"  ratio={payload['ratio']}")
-        print(f"反例 {payload['counter_chars']}/{payload['chars']} 字符；"
-              f"命中 {len(payload['covered'])}/{len(defects)} 类")
+        print(
+            f"{verdict}  score={payload['score']}  coverage={payload['coverage']}"
+            f"  ratio={payload['ratio']}"
+        )
+        print(
+            f"反例 {payload['counter_chars']}/{payload['chars']} 字符；"
+            f"命中 {len(payload['covered'])}/{len(defects)} 类"
+        )
         if payload["missed"]:
             print("没当反例写到的: " + ", ".join(payload["missed"]))
         if reasons:
@@ -149,8 +164,12 @@ def build_parser():
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("score")
     s.add_argument("--doc", required=True)
-    s.add_argument("--defects", default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                                    "defects.json"))
+    s.add_argument(
+        "--defects",
+        default=os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "defects.json"
+        ),
+    )
     s.add_argument("--json", action="store_true")
     s.add_argument("--min-ratio", type=float, default=DEFAULT_MIN_RATIO)
     s.add_argument("--min-coverage", type=float, default=DEFAULT_MIN_COVERAGE)
